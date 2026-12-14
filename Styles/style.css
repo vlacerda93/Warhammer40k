@@ -1261,7 +1261,51 @@ body {
     font-size: 1.3rem;
     color: #c41e3a;
     text-align: center;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+}
+
+.char-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.char-faction-select {
+    flex: 1;
+    background: #121218;
+    color: #e6d5a8;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.char-faction-select:focus,
+.char-faction-select:hover {
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+}
+
+.char-counter {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #d4af37;
+    background: rgba(196, 30, 58, 0.18);
+    border: 1px solid rgba(196, 30, 58, 0.5);
+    border-radius: 4px;
+    padding: 5px 8px;
+    white-space: nowrap;
+}
+
+.char-card.char-hidden {
+    display: none;
 }
 
 .chars-wrapper {

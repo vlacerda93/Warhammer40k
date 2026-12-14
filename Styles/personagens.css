@@ -84,6 +84,7 @@ main {
     border: 3px solid #555;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
     transition: transform 0.3s, box-shadow 0.3s;
+    cursor: zoom-in;
 }
 
 .personagem-img-original:hover {
@@ -408,6 +409,168 @@ main {
 
 .faction-tyranids .galaxy-bg {
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('../Tyranides/fundotyranids.png') no-repeat center center;
+    background-size: cover;
+}
+
+/* AÇÕES DE NAVEGAÇÃO (VOLTAR + CROSS-LINK TACTICUS) */
+.personagem-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.personagem-actions .back-link {
+    margin-top: 0;
+}
+
+.tacticus-link {
+    display: inline-block;
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #ffa500, #b35900);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 200, 80, 0.55);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    box-shadow: 0 4px 15px rgba(255, 165, 0, 0.28);
+}
+
+.tacticus-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(255, 165, 0, 0.55);
+    filter: brightness(1.1);
+}
+
+/* ADEPTA SORORITAS (Santa Celestine) */
+.faction-sororitas .personagem-title {
+    color: #f0c040;
+    font-family: 'Cinzel', serif;
+    text-shadow: 0 0 22px rgba(240, 192, 64, 0.85), 0 0 8px rgba(158, 27, 50, 0.7);
+}
+
+.faction-sororitas .personagem-block {
+    border-left-color: #c81d3d;
+}
+
+.faction-sororitas .personagem-block.reverse {
+    border-right-color: #f0c040;
+}
+
+.faction-sororitas .personagem-block h2,
+.faction-sororitas .credo-quote {
+    color: #f0c040;
+    border-color: #c81d3d;
+}
+
+.faction-sororitas .back-link {
+    background: linear-gradient(135deg, #9e1b32, #d4af37);
+}
+
+.faction-sororitas .galaxy-bg {
+    background: linear-gradient(rgba(15, 4, 8, 0.55), rgba(8, 4, 10, 0.75)), url('../Index/fundo20.png') no-repeat center center;
+    background-size: cover;
+}
+
+/* ADEPTUS MECHANICUS (Archmagos Vitruvius) */
+.faction-mechanicus .personagem-title {
+    color: #e03c31;
+    font-family: 'Cinzel', serif;
+    text-shadow: 0 0 20px rgba(224, 60, 49, 0.85);
+}
+
+.faction-mechanicus .personagem-block {
+    border-left-color: #c8372d;
+}
+
+.faction-mechanicus .personagem-block.reverse {
+    border-right-color: #00d27f;
+}
+
+.faction-mechanicus .personagem-block h2 {
+    color: #e03c31;
+    border-color: #c8372d;
+}
+
+.faction-mechanicus .credo-quote {
+    color: #00d27f;
+    border-color: #00d27f;
+}
+
+.faction-mechanicus .back-link {
+    background: linear-gradient(135deg, #b22222, #5c1010);
+}
+
+.faction-mechanicus .galaxy-bg {
+    background: linear-gradient(rgba(12, 4, 4, 0.6), rgba(4, 10, 8, 0.78)), url('../Index/fundo20.png') no-repeat center center;
+    background-size: cover;
+}
+
+/* ASTRA MILITARUM (Comissário Yarrick) */
+.faction-astra .personagem-title {
+    color: #c9a65b;
+    font-family: 'Cinzel', serif;
+    text-shadow: 0 0 20px rgba(201, 166, 91, 0.75);
+}
+
+.faction-astra .personagem-block {
+    border-left-color: #6b7d3b;
+}
+
+.faction-astra .personagem-block.reverse {
+    border-right-color: #b22222;
+}
+
+.faction-astra .personagem-block h2,
+.faction-astra .credo-quote {
+    color: #c9a65b;
+    border-color: #6b7d3b;
+}
+
+.faction-astra .back-link {
+    background: linear-gradient(135deg, #556b2f, #2f3b1a);
+}
+
+.faction-astra .galaxy-bg {
+    background: linear-gradient(rgba(8, 10, 6, 0.6), rgba(10, 8, 6, 0.78)), url('../Index/fundo20.png') no-repeat center center;
+    background-size: cover;
+}
+
+/* MARINHA IMPERIAL / BATTLEFLEET GOTHIC (Lorde Almirante Spire) */
+.faction-navy .personagem-title {
+    color: #66b2ff;
+    font-family: 'Cinzel', serif;
+    text-shadow: 0 0 20px rgba(77, 166, 255, 0.8);
+}
+
+.faction-navy .personagem-block {
+    border-left-color: #1e4d8c;
+}
+
+.faction-navy .personagem-block.reverse {
+    border-right-color: #d4af37;
+}
+
+.faction-navy .personagem-block h2 {
+    color: #66b2ff;
+    border-color: #1e4d8c;
+}
+
+.faction-navy .credo-quote {
+    color: #d4af37;
+    border-color: #d4af37;
+}
+
+.faction-navy .back-link {
+    background: linear-gradient(135deg, #163b6e, #0a1f3d);
+}
+
+.faction-navy .galaxy-bg {
+    background: linear-gradient(rgba(4, 10, 22, 0.55), rgba(2, 6, 16, 0.75)), url('../Index/fundo20.png') no-repeat center center;
     background-size: cover;
 }
 

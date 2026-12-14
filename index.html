@@ -268,13 +268,26 @@
                 <aside id="personagens" class="sidebar-panel metal-panel">
                     <h3 class="sidebar-title">Personagens</h3>
 
+                    <div class="char-filter-bar">
+                        <select id="charFactionFilter" class="char-faction-select" aria-label="Filtrar personagens por facção" onchange="filterChars(this.value)">
+                            <option value="all">Todas as Facções</option>
+                            <option value="imperio">Império (7)</option>
+                            <option value="aeldari">Aeldari (6)</option>
+                            <option value="orks">Orks (3)</option>
+                            <option value="chaos">Chaos (3)</option>
+                            <option value="tyranids">Tyranids (3)</option>
+                            <option value="necrons">Necrons (3)</option>
+                            <option value="tau">T'au (3)</option>
+                        </select>
+                        <span id="charCounter" class="char-counter">1 / 28</span>
+                    </div>
 
                     <button class="side-arrow up-arrow" onclick="changeChar(-1)">▲</button>
 
                     <div class="chars-wrapper">
                         <div class="chars-display" id="charsDisplay">
-                            <!-- Card 1: Ultramarines -->
-                            <a href="Imperio/Guilliman.html" class="char-card">
+                            <!-- Card 1: Império (Ultramarines + Sororitas + Mechanicus + Astra Militarum + Marinha Imperial) -->
+                            <a href="Imperio/Guilliman.html" class="char-card" data-faction="imperio">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Imperio/guilliman.jpg" alt="Guilliman">
                                 </div>
@@ -284,7 +297,7 @@
                                 </div>
                             </a>
 
-                            <a href="Imperio/Calgar.html" class="char-card">
+                            <a href="Imperio/Calgar.html" class="char-card" data-faction="imperio">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Imperio/calgar.jpg" alt="Calgar">
                                 </div>
@@ -294,7 +307,7 @@
                                 </div>
                             </a>
 
-                            <a href="Imperio/Titus.html" class="char-card">
+                            <a href="Imperio/Titus.html" class="char-card" data-faction="imperio">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Imperio/Titus1.jpg" alt="Demetrian Titus">
                                 </div>
@@ -304,8 +317,48 @@
                                 </div>
                             </a>
 
+                            <a href="Imperio/Celestine.html" class="char-card" data-faction="imperio">
+                                <div class="char-img-box">
+                                    <img loading="lazy" src="Imperio/celestine1.jpg" alt="Santa Celestine">
+                                </div>
+                                <div class="char-info">
+                                    <h4>Santa Celestine</h4>
+                                    <p>Adepta Sororitas • Tacticus</p>
+                                </div>
+                            </a>
+
+                            <a href="Imperio/Vitruvius.html" class="char-card" data-faction="imperio">
+                                <div class="char-img-box">
+                                    <img loading="lazy" src="Imperio/vitruvius1.jpg" alt="Archmagos Vitruvius">
+                                </div>
+                                <div class="char-info">
+                                    <h4>Archmagos Vitruvius</h4>
+                                    <p>Adeptus Mechanicus • Tacticus</p>
+                                </div>
+                            </a>
+
+                            <a href="Imperio/Yarrick.html" class="char-card" data-faction="imperio">
+                                <div class="char-img-box">
+                                    <img loading="lazy" src="Imperio/yarrick1.jpg" alt="Comissário Yarrick">
+                                </div>
+                                <div class="char-info">
+                                    <h4>Comissário Yarrick</h4>
+                                    <p>Astra Militarum • Tacticus</p>
+                                </div>
+                            </a>
+
+                            <a href="Imperio/Spire.html" class="char-card" data-faction="imperio">
+                                <div class="char-img-box">
+                                    <img loading="lazy" src="Imperio/spire1.jpg" alt="Lorde Almirante Spire">
+                                </div>
+                                <div class="char-info">
+                                    <h4>Lorde Almirante Spire</h4>
+                                    <p>Marinha Imperial • Frota Gótica</p>
+                                </div>
+                            </a>
+
                             <!-- Card 2: Aeldari -->
-                            <a href="Aeldari/Eldrad.html" class="char-card">
+                            <a href="Aeldari/Eldrad.html" class="char-card" data-faction="aeldari">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Aeldari/Eldrad.jpg" alt="Eldrad">
                                 </div>
@@ -315,7 +368,7 @@
                                 </div>
                             </a>
 
-                            <a href="Aeldari/Yvraine.html" class="char-card">
+                            <a href="Aeldari/Yvraine.html" class="char-card" data-faction="aeldari">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Aeldari/Yvraine.jpg" alt="Yvraine">
                                 </div>
@@ -325,7 +378,7 @@
                                 </div>
                             </a>
 
-                            <a href="Aeldari/MauganRa.html" class="char-card">
+                            <a href="Aeldari/MauganRa.html" class="char-card" data-faction="aeldari">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Aeldari/MauganRa1.jpg" alt="Maugan Ra">
                                 </div>
@@ -335,7 +388,7 @@
                                 </div>
                             </a>
 
-                            <a href="Aeldari/AsdrubaelVect.html" class="char-card">
+                            <a href="Aeldari/AsdrubaelVect.html" class="char-card" data-faction="aeldari">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Aeldari/drukari1.jpg" alt="Asdrubael Vect">
                                 </div>
@@ -345,7 +398,7 @@
                                 </div>
                             </a>
 
-                            <a href="Aeldari/LelithHesperax.html" class="char-card">
+                            <a href="Aeldari/LelithHesperax.html" class="char-card" data-faction="aeldari">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Aeldari/LelithHesperax1.jpg" alt="Lelith Hesperax">
                                 </div>
@@ -355,7 +408,7 @@
                                 </div>
                             </a>
 
-                            <a href="Aeldari/UrienRakarth.html" class="char-card">
+                            <a href="Aeldari/UrienRakarth.html" class="char-card" data-faction="aeldari">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Aeldari/UrienRakarth1.jpg" alt="Urien Rakarth">
                                 </div>
@@ -366,7 +419,7 @@
                             </a>
 
                             <!-- Card 3: Orks -->
-                            <a href="Orks/Ghazghkull.html" class="char-card">
+                            <a href="Orks/Ghazghkull.html" class="char-card" data-faction="orks">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Orks/Ghazghkull.jpg" alt="Ghazghkull">
                                 </div>
@@ -376,7 +429,7 @@
                                 </div>
                             </a>
 
-                            <a href="Orks/Zagstruk.html" class="char-card">
+                            <a href="Orks/Zagstruk.html" class="char-card" data-faction="orks">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Orks/Zagstruk11.jpg" alt="Zagstruk">
                                 </div>
@@ -386,7 +439,7 @@
                                 </div>
                             </a>
 
-                            <a href="Orks/OldZogwort.html" class="char-card">
+                            <a href="Orks/OldZogwort.html" class="char-card" data-faction="orks">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Orks/OldZogwort1.jpg" alt="Old Zogwort">
                                 </div>
@@ -397,7 +450,7 @@
                             </a>
 
                             <!-- Card 4: Chaos -->
-                            <a href="Chaos/Abaddon.html" class="char-card">
+                            <a href="Chaos/Abaddon.html" class="char-card" data-faction="chaos">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Chaos/abaddon.jpg" alt="Abaddon">
                                 </div>
@@ -407,7 +460,7 @@
                                 </div>
                             </a>
 
-                            <a href="Chaos/Magnus.html" class="char-card">
+                            <a href="Chaos/Magnus.html" class="char-card" data-faction="chaos">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Chaos/magnus.jpg" alt="Magnus">
                                 </div>
@@ -417,7 +470,7 @@
                                 </div>
                             </a>
 
-                            <a href="Chaos/Huron.html" class="char-card">
+                            <a href="Chaos/Huron.html" class="char-card" data-faction="chaos">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Chaos/Huron1.jpg" alt="Huron Blackheart">
                                 </div>
@@ -428,7 +481,7 @@
                             </a>
 
                             <!-- Card 5: Tyranids -->
-                            <a href="Tyranides/Swarmlord.html" class="char-card">
+                            <a href="Tyranides/Swarmlord.html" class="char-card" data-faction="tyranids">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Tyranides/swarmlord.jpg" alt="Swarmlord">
                                 </div>
@@ -438,7 +491,7 @@
                                 </div>
                             </a>
 
-                            <a href="Tyranides/Lictor.html" class="char-card">
+                            <a href="Tyranides/Lictor.html" class="char-card" data-faction="tyranids">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Tyranides/lictor.jpg" alt="Lictor">
                                 </div>
@@ -448,7 +501,7 @@
                                 </div>
                             </a>
 
-                            <a href="Tyranides/OldOneEye.html" class="char-card">
+                            <a href="Tyranides/OldOneEye.html" class="char-card" data-faction="tyranids">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Tyranides/OldOneEye1.jpg" alt="Old One Eye">
                                 </div>
@@ -459,7 +512,7 @@
                             </a>
 
                             <!-- Card 6: Necrons -->
-                            <a href="Necrons/Szarekh.html" class="char-card">
+                            <a href="Necrons/Szarekh.html" class="char-card" data-faction="necrons">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Necrons/Szarekh.jpg" alt="Szarekh">
                                 </div>
@@ -469,7 +522,7 @@
                                 </div>
                             </a>
 
-                            <a href="Necrons/Imotekh.html" class="char-card">
+                            <a href="Necrons/Imotekh.html" class="char-card" data-faction="necrons">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Necrons/Imotekh.jpg" alt="Imotekh">
                                 </div>
@@ -479,7 +532,7 @@
                                 </div>
                             </a>
 
-                            <a href="Necrons/Trazyn.html" class="char-card">
+                            <a href="Necrons/Trazyn.html" class="char-card" data-faction="necrons">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Necrons/Trazyn1.jpg" alt="Trazyn">
                                 </div>
@@ -490,7 +543,7 @@
                             </a>
 
                             <!-- Card 7: T'au -->
-                            <a href="Tau/Farsight.html" class="char-card">
+                            <a href="Tau/Farsight.html" class="char-card" data-faction="tau">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Tau/farsight.jpg" alt="Farsight">
                                 </div>
@@ -500,7 +553,7 @@
                                 </div>
                             </a>
 
-                            <a href="Tau/Shadowsun.html" class="char-card">
+                            <a href="Tau/Shadowsun.html" class="char-card" data-faction="tau">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Tau/Shadowsun1.jpg" alt="Shadowsun">
                                 </div>
@@ -510,7 +563,7 @@
                                 </div>
                             </a>
 
-                            <a href="Tau/Darkstrider.html" class="char-card">
+                            <a href="Tau/Darkstrider.html" class="char-card" data-faction="tau">
                                 <div class="char-img-box">
                                     <img loading="lazy" src="Tau/Darkstrider1.jpg" alt="Darkstrider">
                                 </div>

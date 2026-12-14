@@ -18,24 +18,66 @@ function changePage(direction) {
 // CONTROLE DE PERSONAGENS NA SIDEBAR
 // ====================================
 let currentChar = 0;
-function changeChar(direction) {
+
+function getVisibleCharCards() {
     const display = document.getElementById('charsDisplay');
-    const totalChars = display.children.length;
-    const visibleChars = 1;
-    
-    // Calcula a altura dinâmica (altura do card + margem inferior)
-    const firstCard = display.children[0];
+    if (!display) return [];
+    return Array.from(display.querySelectorAll('.char-card')).filter(
+        card => !card.classList.contains('char-hidden')
+    );
+}
+
+function updateCharPosition() {
+    const display = document.getElementById('charsDisplay');
+    if (!display) return;
+    const visibleCards = getVisibleCharCards();
+    const totalChars = visibleCards.length;
+
+    if (totalChars === 0) {
+        display.style.transform = 'translateY(0px)';
+        updateCharCounter(0, 0);
+        return;
+    }
+
+    if (currentChar < 0) currentChar = totalChars - 1;
+    if (currentChar >= totalChars) currentChar = 0;
+
+    const firstCard = visibleCards[0];
     const cardStyle = window.getComputedStyle(firstCard);
-    const cardHeightWithMargin = firstCard.offsetHeight + parseInt(cardStyle.marginBottom);
-
-    currentChar += direction;
-
-    const maxScroll = Math.max(0, totalChars - visibleChars);
-    if (currentChar < 0) currentChar = 0;
-    if (currentChar > maxScroll) currentChar = maxScroll;
+    const cardHeightWithMargin = firstCard.offsetHeight + parseInt(cardStyle.marginBottom || '0', 10);
 
     display.style.transform = `translateY(-${currentChar * cardHeightWithMargin}px)`;
+    updateCharCounter(currentChar + 1, totalChars);
 }
+
+function updateCharCounter(current, total) {
+    const counter = document.getElementById('charCounter');
+    if (counter) {
+        counter.textContent = total > 0 ? `${current} / ${total}` : '0 / 0';
+    }
+}
+
+function changeChar(direction) {
+    currentChar += direction;
+    updateCharPosition();
+}
+
+function filterChars(faction) {
+    const display = document.getElementById('charsDisplay');
+    if (!display) return;
+    const cards = display.querySelectorAll('.char-card');
+    cards.forEach(card => {
+        const cardFaction = card.getAttribute('data-faction');
+        const show = faction === 'all' || cardFaction === faction;
+        card.classList.toggle('char-hidden', !show);
+    });
+    currentChar = 0;
+    updateCharPosition();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateCharPosition();
+});
 
 // CONTROLE DO ÁUDIO
 function toggleAudio() {
